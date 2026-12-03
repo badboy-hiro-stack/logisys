@@ -96,7 +96,20 @@ export default async function DashboardLayout({
 
       {/* 狭い画面(スマートフォン):上にメニューを横並びで表示 */}
       <header className="md:hidden bg-brand text-white">
-        <div className="px-4 pt-2 text-xs text-white/70">市場入出荷検品システム</div>
+        <div className="px-4 pt-2 flex items-center justify-between gap-3 text-xs text-white/70">
+          <span>市場入出荷検品システム</span>
+          <div className="flex items-center gap-3">
+            <span className="truncate">{me.user_name}</span>
+            <form action={signOut}>
+              <button
+                type="submit"
+                className="rounded border border-white/50 px-3 py-1 text-white/90"
+              >
+                ログアウト
+              </button>
+            </form>
+          </div>
+        </div>
         <nav className="flex overflow-x-auto">
           {navItems.map((item) => (
             <Link
